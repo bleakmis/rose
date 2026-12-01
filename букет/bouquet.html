@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eadbe4">
+    <title>Розы</title>
+    <style>
+      * { box-sizing: border-box; }
+
+      html, body { width: 100%; min-height: 100%; }
+
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #eadbe4;
+      }
+
+      .scene {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+      }
+
+      .bouquet {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        animation: appear 1.6s cubic-bezier(.2, .8, .2, 1) both;
+      }
+
+      .bouquet picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .bouquet img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center 50%;
+        animation: slow-zoom 16s ease-in-out 1.6s infinite alternate;
+      }
+
+      .petals {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .petal {
+        position: absolute;
+        top: -12%;
+        left: var(--left);
+        width: var(--size);
+        height: calc(var(--size) * 1.45);
+        border-radius: 85% 0 85% 0;
+        background: linear-gradient(145deg, #f5c5c6, #dc8996 72%, #c66d7c);
+        opacity: .7;
+        filter: drop-shadow(0 2px 3px rgba(94, 51, 55, .12));
+        transform: rotate(35deg);
+        animation: fall var(--time) linear var(--delay) infinite;
+      }
+
+      .petal:nth-child(even) {
+        background: linear-gradient(145deg, #f8d7d1, #e9a6a4 75%, #d48388);
+      }
+
+      .message {
+        position: absolute;
+        z-index: 3;
+        right: 0;
+        bottom: clamp(24px, 6vh, 64px);
+        left: 0;
+        margin: 0;
+        color: #704956;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(38px, 7vw, 76px);
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: .025em;
+        line-height: 1;
+        text-align: center;
+        text-shadow: 0 2px 18px rgba(255, 247, 246, .78);
+        pointer-events: none;
+        animation: message-in 1.2s ease-out .7s both;
+      }
+
+      @keyframes appear {
+        from { opacity: 0; transform: scale(1.08); filter: blur(9px); }
+        to { opacity: 1; transform: scale(1); filter: blur(0); }
+      }
+
+      @keyframes message-in {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes slow-zoom {
+        from { transform: scale(1.02); }
+        to { transform: scale(1.09); }
+      }
+
+      @keyframes fall {
+        0% { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+        50% { transform: translate3d(var(--drift), 52vh, 0) rotate(210deg); }
+        100% { transform: translate3d(calc(var(--drift) * -.5), 116vh, 0) rotate(420deg); }
+      }
+
+      @media (max-aspect-ratio: 3/4) {
+        .bouquet img { object-position: center 48%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bouquet, .bouquet img, .petal, .message { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="scene" aria-label="Анимированный букет роз">
+      <div class="petals" aria-hidden="true">
+        <i class="petal" style="--left: 12%; --size: 13px; --time: 12s; --delay: -8s; --drift: 45px"></i>
+        <i class="petal" style="--left: 24%; --size: 9px; --time: 15s; --delay: -2s; --drift: -35px"></i>
+        <i class="petal" style="--left: 37%; --size: 12px; --time: 13s; --delay: -11s; --drift: 28px"></i>
+        <i class="petal" style="--left: 56%; --size: 10px; --time: 16s; --delay: -6s; --drift: -42px"></i>
+        <i class="petal" style="--left: 69%; --size: 14px; --time: 14s; --delay: -13s; --drift: 36px"></i>
+        <i class="petal" style="--left: 81%; --size: 9px; --time: 12s; --delay: -4s; --drift: -30px"></i>
+        <i class="petal" style="--left: 91%; --size: 12px; --time: 17s; --delay: -10s; --drift: 40px"></i>
+      </div>
+      <figure class="bouquet">
+        <picture>
+          <source media="(max-aspect-ratio: 3/4)" srcset="assets/roses-full.jpg">
+          <img src="assets/roses-landscape.jpg" alt="Букет роз">
+        </picture>
+      </figure>
+      <p class="message">это тебе</p>
+    </main>
+  </body>
+</html>
